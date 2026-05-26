@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuldeep Kukadkar — Web Development & IT Services</title>
+  
+  <!-- Tailwind CSS Playground CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Iconify CDN for Lucide Icons -->
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  
+  <!-- Elegant Inter Font Google API -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;955&display=swap" rel="stylesheet" />
+  
+  <script>
+    tailwind.config = {
+      theme: { 
+        extend: { 
+          fontFamily: { 
+            sans: ['Inter', 'sans-serif'] 
+          }
+        } 
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #020617; color: #E5E7EB; overflow-x: hidden; }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #38BDF8, #818CF8); border-radius: 10px; }
+
+    body::before { 
+      content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); 
+      opacity: 0.03; 
+    }
+
+    /* ====== BACKGROUNDS ====== */
+    #antiGravCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    
+    .gravity-ripple {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 2;
+      border: 1px solid rgba(56,189,248,0.4);
+      animation: rippleExpand 1s ease-out forwards;
+    }
+    @keyframes rippleExpand {
+      0% { width: 0; height: 0; opacity: 0.6; }
+      100% { width: 300px; height: 300px; opacity: 0; }
+    }
+
+    #scrollProgress { 
+      position: fixed; top: 0; left: 0; height: 3px; z-index: 9998;
+      background: linear-gradient(90deg, #38BDF8, #818CF8, #c084fc, #38BDF8); background-size: 200% 100%;
+      animation: progressShimmer 3s linear infinite; width: 0%; transition: width 0.1s linear;
+      box-shadow: 0 0 15px rgba(56,189,248,0.7); 
+    }
+    @keyframes progressShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .dot-grid { background-image: radial-gradient(circle, rgba(56,189,248,0.07) 1px, transparent 1px); background-size: 30px 30px; }
+
+    .glass { background: rgba(30,41,59,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(56,189,248,0.08); }
+    .glass-card { 
+      background: linear-gradient(135deg, rgba(15,23,42,0.7), rgba(30,41,59,0.4));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(56,189,248,0.06);
+      transition: all 0.5s cubic-bezier(0.16,1,0.3,1); transform-style: preserve-3d; 
+    }
+    .glass-card:hover { border-color: rgba(56,189,248,0.3); box-shadow: 0 30px 60px -12px rgba(56,189,248,0.15), 0 0 0 1px rgba(56,189,248,0.1); }
+
+    .gradient-text { background: linear-gradient(135deg, #38BDF8 0%, #818CF8 50%, #c084fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; will-change: transform; }
+    .blob-1 { width: 500px; height: 500px; background: rgba(56,189,248,0.12); top: 10%; left: -10%; animation: blobFloat 12s ease-in-out infinite; }
+    .blob-2 { width: 400px; height: 400px; background: rgba(129,140,248,0.1); bottom: 10%; right: -5%; animation: blobFloat 10s ease-in-out infinite reverse; }
+    .blob-3 { width: 350px; height: 350px; background: rgba(192,132,252,0.08); top: 50%; left: 40%; animation: blobFloat 14s ease-in-out infinite 2s; }
+    @keyframes blobFloat {
+      0%,100% { transform: translate(0,0) scale(1); } 25% { transform: translate(40px,-60px) scale(1.05); }
+      50% { transform: translate(-30px,40px) scale(0.95); } 75% { transform: translate(50px,20px) scale(1.02); }
+    }
+
+    /* ====== VISUAL EFFECTS REVEALS ====== */
+    .reveal { opacity: 0; transform: translateY(70px); transition: all 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .reveal.active { opacity: 1; transform: translateY(-6px); }
+    .reveal-left { opacity: 0; transform: translateX(-90px) translateY(20px); transition: all 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .reveal-left.active { opacity: 1; transform: translateX(0) translateY(-6px); }
+    .reveal-right { opacity: 0; transform: translateX(90px) translateY(20px); transition: all 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .reveal-right.active { opacity: 1; transform: translateX(0) translateY(-6px); }
+    .reveal-scale { opacity: 0; transform: scale(0.8) translateY(30px); transition: all 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .reveal-scale.active { opacity: 1; transform: scale(1) translateY(-6px); }
+    .reveal-rotate { opacity: 0; transform: translateY(50px) rotate(5deg) scale(0.95); transition: all 1.3s cubic-bezier(0.34,1.56,0.64,1); }
+    .reveal-rotate.active { opacity: 1; transform: translateY(-6px) rotate(0deg) scale(1); }
+    .reveal-clip { clip-path: inset(100% 0 0 0); opacity: 0; transition: clip-path 1.2s cubic-bezier(0.16,1,0.3,1), opacity 0.8s ease; }
+    .reveal-clip.active { clip-path: inset(0 0 0 0); opacity: 1; }
+
+    .delay-100 { transition-delay: 100ms; } .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; } .delay-400 { transition-delay: 400ms; }
+
+    /* ====== LEVITATION ====== */
+    .levitate { animation: levitate 6s ease-in-out infinite; }
+    .levitate-slow { animation: levitate 9s ease-in-out infinite; }
+    .levitate-fast { animation: levitate 4s ease-in-out infinite; }
+    .levitate-alt { animation: levitateAlt 7s ease-in-out infinite; }
+    @keyframes levitate { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    @keyframes levitateAlt { 0%,100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-14px) rotate(0.5deg); } 50% { transform: translateY(-22px) rotate(0deg); } 75% { transform: translateY(-10px) rotate(-0.5deg); } }
+
+    .breathe { animation: breathe 5s ease-in-out infinite; }
+    @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+    /* ====== ORBITS ====== */
+    .orbit-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(56,189,248,0.08); animation: orbitSpin 20s linear infinite; }
+    .orbit-ring::after { content: ''; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; background: #38BDF8; border-radius: 50%; box-shadow: 0 0 10px #38BDF8; }
+    .orbit-ring-2 { animation: orbitSpin 15s linear infinite reverse; border-color: rgba(129,140,248,0.08); }
+    .orbit-ring-2::after { background: #818CF8; box-shadow: 0 0 10px #818CF8; }
+    @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* ====== GEOMETRICS ====== */
+    .geo-shape { position: absolute; pointer-events: none; opacity: 0.06; }
+    .geo-triangle { width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-bottom: 35px solid #38BDF8; }
+    .geo-diamond { width: 20px; height: 20px; background: #818CF8; transform: rotate(45deg); }
+    .geo-circle { width: 16px; height: 16px; border-radius: 50%; background: #c084fc; }
+    .geo-cross { width: 20px; height: 20px; position: relative; }
+    .geo-cross::before, .geo-cross::after { content: ''; position: absolute; background: #38BDF8; border-radius: 2px; }
+    .geo-cross::before { width: 100%; height: 3px; top: 50%; transform: translateY(-50%); }
+    .geo-cross::after { height: 100%; width: 3px; left: 50%; transform: translateX(-50%); }
+
+    .float-shape-1 { animation: floatShape1 18s ease-in-out infinite; }
+    .float-shape-2 { animation: floatShape2 22s ease-in-out infinite; }
+    .float-shape-3 { animation: floatShape3 16s ease-in-out infinite; }
+    @keyframes floatShape1 { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-50px) rotate(120deg); } 66% { transform: translate(-20px,-30px) rotate(240deg); } }
+    @keyframes floatShape2 { 0%,100% { transform: translate(0,0) rotate(45deg); } 33% { transform: translate(-40px,-60px) rotate(165deg); } 66% { transform: translate(30px,-20px) rotate(285deg); } }
+    @keyframes floatShape3 { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(25px,-70px) rotate(180deg); } }
+
+    .pulse-glow { animation: pulseGlow 2.5s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 20px rgba(56,189,248,0.25); } 50% { box-shadow: 0 0 40px rgba(56,189,248,0.5), 0 0 80px rgba(56,189,248,0.2); } }
+
+    .skill-bar { background: rgba(56,189,248,0.08); border-radius: 999px; overflow: hidden; }
+    .skill-fill { background: linear-gradient(90deg, #0EA5E9, #38BDF8, #818CF8); border-radius: 999px; height: 100%; transition: width 1.8s cubic-bezier(0.16,1,0.3,1); width: 0; }
+
+    /* ====== TICKER MARQUEE ====== */
+    .marquee-track { display: flex; animation: marquee 35s linear infinite; width: max-content; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .project-overlay { opacity: 0.85; transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .project-card:hover .project-img { transform: scale(1.06); }
+
+    .nav-blur { background: rgba(2,6,23,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(56,189,248,0.05); }
+    .section-line { width: 60px; height: 3px; background: linear-gradient(90deg, #38BDF8, #818CF8); border-radius: 99px; margin: 0 auto; }
+    .fancy-hr { border: none; height: 1px; background: linear-gradient(90deg, transparent, rgba(56,189,248,0.2), transparent); }
+    
+    .toast { transform: translateY(100px); opacity: 0; transition: all 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    
+    .profile-photo-wrapper { position: relative; }
+    .profile-photo-wrapper::before { 
+      content: ''; position: absolute; inset: -4px; border-radius: 1.5rem;
+      background: linear-gradient(135deg, #38BDF8, #818CF8, #c084fc, #38BDF8); background-size: 300% 300%; 
+      animation: borderGlow 4s ease-in-out infinite; z-index: 0; 
+    }
+    @keyframes borderGlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .profile-photo-inner { position: relative; z-index: 1; border-radius: 1.25rem; overflow: hidden; border: 3px solid #020617; }
+
+    #backToTop { position: fixed; bottom: 24px; left: 24px; z-index: 1000; opacity: 0; transform: translateY(20px); pointer-events: none; transition: all 0.4s cubic-bezier(0.16,1,0.3,1); }
+    #backToTop.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .tilt-card { transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+    .tilt-card .tilt-inner { transform: translateZ(25px); }
+
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+  <!-- Anti-Gravity Canvas Particles -->
+  <canvas id="antiGravCanvas"></canvas>
+
+  <!-- Progress Bar Dynamic Scroll -->
+  <div id="scrollProgress"></div>
+
+  <!-- Persistent Adaptive Navbar -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-sky-400/10 flex items-center justify-center group-hover:bg-sky-450/20 transition-all duration-300 border border-sky-450/10">
+          <span class="iconify text-sky-400 text-lg" data-icon="lucide:code-2"></span>
+        </div>
+        <span class="font-bold text-lg text-white tracking-tight">Kuldeep<span class="gradient-text">.</span>dev</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-[13px] text-slate-400 hover:text-sky-400 hover-line transition-colors duration-300">About</a>
+        <a href="#services" class="text-[13px] text-slate-400 hover:text-sky-400 hover-line transition-colors duration-300">Services</a>
+        <a href="#skills" class="text-[13px] text-slate-400 hover:text-sky-400 hover-line transition-colors duration-300">Skills</a>
+        <a href="#portfolio" class="text-[13px] text-slate-400 hover:text-sky-400 hover-line transition-colors duration-300">Portfolio</a>
+        <a href="#contact" class="text-[13px] text-slate-400 hover:text-sky-400 hover-line transition-colors duration-300">Contact</a>
+        <a href="https://wa.me/918308728180?text=Hi%20Kuldeep%2C%20I%20need%20a%20website." target="_blank" class="text-[13px] font-semibold bg-sky-400 hover:bg-sky-500 text-slate-950 px-5 py-2.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-400/20">Let's Talk</a>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white p-2 hover:bg-white/5 rounded-lg transition">
+        <span class="iconify text-2xl" data-icon="lucide:menu"></span>
+      </button>
+    </div>
+    
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="md:hidden hidden bg-slate-950/95 border-b border-sky-500/10 px-6 pb-6 space-y-1">
+      <a href="#about" class="block text-slate-400 hover:text-sky-400 transition-colors py-2.5 text-sm">About</a>
+      <a href="#services" class="block text-slate-400 hover:text-sky-400 transition-colors py-2.5 text-sm">Services</a>
+      <a href="#skills" class="block text-slate-400 hover:text-sky-400 transition-colors py-2.5 text-sm">Skills</a>
+      <a href="#portfolio" class="block text-slate-400 hover:text-sky-400 transition-colors py-2.5 text-sm">Portfolio</a>
+      <a href="#contact" class="block text-slate-400 hover:text-sky-400 transition-colors py-2.5 text-sm">Contact</a>
+      <a href="https://wa.me/918308728180?text=Hi%20Kuldeep%2C%20I%20need%20a%20website." target="_blank" class="block bg-sky-400 text-slate-950 font-semibold text-center py-3 rounded-full text-sm mt-2">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden dot-grid">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Background geometrics -->
+    <div class="geo-shape geo-triangle float-shape-1" style="top:20%;left:12%;"></div>
+    <div class="geo-shape geo-diamond float-shape-2" style="top:30%;right:15%;"></div>
+    <div class="geo-shape geo-circle float-shape-3" style="bottom:30%;left:20%;"></div>
+
+    <div id="heroContent" class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div class="reveal levitate-fast inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass mb-10">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span class="text-xs text-slate-300 font-semibold tracking-wider uppercase">Available for New Projects</span>
+      </div>
+
+      <h1 class="reveal delay-100 text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.1] tracking-tight mb-8">
+        I Build Websites That<br/><span class="gradient-text">Grow Your Business</span>
+      </h1>
+
+      <p class="reveal delay-200 text-sm sm:text-base md:text-lg text-slate-450 max-w-2xl mx-auto mb-12 leading-relaxed font-light">
+        5+ Years Experience in Web Development & IT Services. From conversion landing pages to fully secure e-commerce systems — fast, modern, and pocket-friendly setups.
+      </p>
+
+      <div class="reveal delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+        <a href="https://wa.me/918308728180?text=Hi%20Kuldeep%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" class="group flex items-center justify-center gap-2.5 bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold px-8 py-4 rounded-full transition-all duration-300 hover:-translate-y-1 pulse-glow text-sm">
+          <span class="iconify text-lg animate-pulse" data-icon="lucide:message-square"></span>WhatsApp Me Now
+          <span class="iconify text-base group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right"></span>
+        </a>
+        <a href="#portfolio" class="flex items-center justify-center gap-2.5 glass hover:bg-white/[0.08] text-white font-medium px-8 py-4 rounded-full transition-all duration-300 hover:-translate-y-1 text-sm border border-slate-800">
+          <span class="iconify text-lg text-sky-400" data-icon="lucide:eye"></span>View My Work
+        </a>
+      </div>
+
+      <!-- Real Counters -->
+      <div class="reveal delay-300 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+        <div class="glass-card rounded-2xl p-5 text-center tilt-card">
+          <div class="tilt-inner">
+            <div class="text-3xl font-extrabold text-white counter" data-target="5">5+</div>
+            <div class="text-[10px] text-slate-400 mt-1.5 uppercase font-medium tracking-widest">Years Exp.</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center tilt-card">
+          <div class="tilt-inner">
+            <div class="text-3xl font-extrabold text-white counter" data-target="50">50+</div>
+            <div class="text-[10px] text-slate-400 mt-1.5 uppercase font-medium tracking-widest">Projects</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center tilt-card">
+          <div class="tilt-inner">
+            <div class="text-3xl font-extrabold text-white counter" data-target="40">40+</div>
+            <div class="text-[10px] text-slate-400 mt-1.5 uppercase font-medium tracking-widest">Happy Clients</div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center tilt-card">
+          <div class="tilt-inner">
+            <div class="text-3xl font-extrabold text-white counter" data-target="100">100%</div>
+            <div class="text-[10px] text-slate-400 mt-1.5 uppercase font-medium tracking-widest">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Ribbon Marquee -->
+  <div class="relative py-6 border-y border-slate-900 overflow-hidden bg-slate-950/40 z-10">
+    <div class="marquee-track">
+      <div class="flex items-center gap-8 px-4 text-xs sm:text-sm text-slate-500 font-bold uppercase tracking-[0.2em] whitespace-nowrap">
+        <span>Web Development</span><span class="text-sky-400/30">✦</span><span>IT Services</span><span class="text-sky-400/30">✦</span><span>Frontend</span><span class="text-sky-400/30">✦</span><span>Backend</span><span class="text-sky-400/30">✦</span><span>E-Commerce</span><span class="text-sky-400/30">✦</span><span>SEO</span><span class="text-sky-400/30">✦</span><span>Landing Pages</span><span class="text-sky-400/30">✦</span>
+      </div>
+      <div class="flex items-center gap-8 px-4 text-xs sm:text-sm text-slate-500 font-bold uppercase tracking-[0.2em] whitespace-nowrap">
+        <span>Web Development</span><span class="text-sky-400/30">✦</span><span>IT Services</span><span class="text-sky-400/30">✦</span><span>Frontend</span><span class="text-sky-400/30">✦</span><span>Backend</span><span class="text-sky-400/30">✦</span><span>E-Commerce</span><span class="text-sky-400/30">✦</span><span>SEO</span><span class="text-sky-400/30">✦</span><span>Landing Pages</span><span class="text-sky-400/30">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="relative py-28 px-6 overflow-hidden">
+    <div class="blob w-80 h-80 bg-sky-500/10 top-1/2 -left-40 -translate-y-1/2"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-2 gap-20 items-center">
+        
+        <!-- Interactive Left Photo Column -->
+        <div class="reveal-left relative">
+          <div class="relative max-w-sm mx-auto">
+            <!-- Infinite orbits -->
+            <div class="orbit-ring w-[112%] h-[112%] -top-[6%] -left-[6%]"></div>
+            <div class="orbit-ring-2 w-[126%] h-[126%] -top-[13%] -left-[13%]"></div>
+            <div class="profile-photo-wrapper rounded-3xl">
+              <div class="profile-photo-inner aspect-[3/4]">
+                <img src="https://z-cdn-media.chatglm.cn/files/7c6adfc7-999c-43be-999e-61a0e8f13dca.jpeg?auth_key=1878572901-54824649c00c422ba1e262c2aa355e6c-0-addd52c5f21215571d75578d003a21eb" alt="Kuldeep Kukadkar" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 z-20">
+              <div class="glass rounded-xl px-4 py-3">
+                <div class="text-white font-bold text-sm">Kuldeep Kukadkar</div>
+                <div class="text-sky-400 text-xs font-semibold">Web Developer & IT Specialist</div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-2 md:right-4 glass rounded-2xl p-4 levitate-alt shadow-2xl shadow-sky-400/5 z-30">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-400/10 flex items-center justify-center border border-sky-400/10">
+                <span class="iconify text-sky-400 text-xl" data-icon="lucide:award"></span>
+              </div>
+              <div>
+                <div class="text-white font-bold text-sm">5+ Years</div>
+                <div class="text-[10px] text-slate-400 uppercase font-medium">Experience</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Text Details -->
+        <div>
+          <div class="reveal-right">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="section-line !m-0"></div><span class="text-xs font-semibold text-sky-400 uppercase tracking-[0.2em]">About Me</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-white leading-tight tracking-tight">Your Reliable Tech Partner<br/>for <span class="gradient-text">Digital Growth</span></h2>
+          </div>
+          <div class="reveal-right delay-200 space-y-4 text-slate-400 leading-relaxed font-light text-sm sm:text-base mt-8">
+            <p>Hi, I am <strong class="text-white font-semibold">Kuldeep Kukadkar</strong> — a web developer and consultant specializing in designing high-converting, robust layouts that scale businesses.</p>
+            <p class="border-l-2 border-sky-400/30 pl-4 italic bg-sky-500/[0.02] py-1">"Mera focus yeh hai ki aapko ek aisi website mile jo na sirf acchi dikhe, balki results bhi deliver kare — more leads, faster visibility, and lightning fast responses."</p>
+            <p>I operate closely across all stages of project lifecycles including server deployment, domain management, semantic SEO content styling, analytics monitoring setup, and robust bug fixing options.</p>
+          </div>
+          <div class="reveal-right delay-200 flex flex-wrap gap-3 mt-10">
+            <a href="https://wa.me/918308728180?text=Hi%20Kuldeep%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" class="group flex items-center gap-2 bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold px-7 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm"><span class="iconify" data-icon="lucide:message-circle"></span>Discuss Your Project</a>
+            <a href="#services" class="flex items-center gap-2 glass hover:bg-white/[0.08] text-white font-medium px-7 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 text-sm"><span class="iconify" data-icon="lucide:layers"></span>My Services</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="fancy-hr mx-auto max-w-5xl" />
+
+  <!-- ========== SERVICES SECTION ========== -->
+  <section id="services" class="relative py-28 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center mb-20">
+        <div class="flex items-center justify-center gap-3 mb-4"><div class="section-line"></div></div>
+        <span class="text-xs font-semibold text-sky-400 uppercase tracking-[0.2em] block font-sans">What I Offer</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 tracking-tight">Services That <span class="gradient-text">Deliver Results</span></h2>
+        <p class="text-slate-400 mt-5 max-w-xl mx-auto leading-relaxed text-sm sm:text-base font-light">Affordable, fast loading layouts configured natively with smooth codes and interfaces.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Service Cards -->
+        <div class="glass-card rounded-2xl p-8 cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=I%20want%20a%20Business%20Website', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sky-400/10 flex items-center justify-center mb-7 group-hover:scale-105 border border-sky-400/10">
+                <span class="iconify text-sky-400 text-2xl" data-icon="lucide:globe"></span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-3">Business Website</h3>
+              <p class="text-slate-450 text-xs sm:text-sm leading-relaxed mb-6 font-light">Custom landing interfaces, contact integrations, and product features built for small to mid-scale industries.</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800 mt-auto">
+              <span class="text-sky-400 text-xs font-semibold bg-sky-500/5 px-2.5 py-1 rounded-md">From ₹12,000</span>
+              <span class="iconify text-slate-400 group-hover:text-sky-450 flex items-center" data-icon="lucide:arrow-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=I%20want%20an%20E-Commerce%20Website', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-7 group-hover:scale-105 border border-purple-500/10">
+                <span class="iconify text-sky-400 text-2xl" data-icon="lucide:shopping-bag"></span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-3">E-Commerce Store</h3>
+              <p class="text-slate-450 text-xs sm:text-sm leading-relaxed mb-6 font-light">Intuitive shopping screens, payment checkouts gateway credentials, catalog sorting, and responsive checkouts.</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800 mt-auto">
+              <span class="text-sky-400 text-xs font-semibold bg-sky-500/5 px-2.5 py-1 rounded-md">From ₹30,000</span>
+              <span class="iconify text-slate-400 group-hover:text-sky-450 flex items-center" data-icon="lucide:arrow-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=I%20want%20a%20Landing%20Page', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-7 group-hover:scale-105 border border-cyan-500/10">
+                <span class="iconify text-sky-400 text-2xl" data-icon="lucide:layout"></span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-3">Landing Pages Layout</h3>
+              <p class="text-slate-450 text-xs sm:text-sm leading-relaxed mb-6 font-light">Conversion rates-focused single landing interfaces styled specifically in sleek banners for online campaigns.</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-800 mt-auto">
+              <span class="text-sky-400 text-xs font-semibold bg-sky-500/5 px-2.5 py-1 rounded-md">From ₹12,000</span>
+              <span class="iconify text-slate-400 group-hover:text-sky-450 flex items-center" data-icon="lucide:arrow-right"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="fancy-hr mx-auto max-w-5xl" />
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" class="relative py-28 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-20">
+        <div class="flex items-center justify-center gap-3 mb-4"><div class="section-line"></div></div>
+        <span class="text-xs font-semibold text-sky-400 uppercase tracking-[0.2em] block">My Arsenal</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 tracking-tight">Skills & <span class="gradient-text">Tools I Use</span></h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start mb-16">
+        <!-- Frontend -->
+        <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl p-8 border border-slate-800">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 flex items-center justify-center"><span class="iconify text-sky-400 text-xl" data-icon="lucide:monitor"></span></div>
+            <div><h3 class="text-lg font-bold text-white">Frontend Layouts</h3></div>
+          </div>
+          <div class="space-y-5">
+            <div><div class="flex justify-between text-sm mb-1"><span>HTML5 / Semantic markup</span><span>95%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 95%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>CSS3 / Tailwind Styling</span><span>90%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 90%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>ES6 JavaScript Core</span><span>88%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 88%"></div></div></div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="bg-slate-900/40 backdrop-blur-md rounded-2xl p-8 border border-slate-800">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/10 flex items-center justify-center"><span class="iconify text-purple-400 text-xl" data-icon="lucide:database"></span></div>
+            <div><h3 class="text-lg font-bold text-white">Backend Systems</h3></div>
+          </div>
+          <div class="space-y-5">
+            <div><div class="flex justify-between text-sm mb-1"><span>Node.js / Express</span><span>85%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 85%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>PHP Programming</span><span>82%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 82%"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-1"><span>NoSQL / SQL Database</span><span>80%</span></div><div class="skill-bar h-1.5"><div class="skill-fill" style="width: 80%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="fancy-hr mx-auto max-w-5xl" />
+
+  <!-- ========== PORTFOLIO SECTION ========== -->
+  <section id="portfolio" class="relative py-28 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center mb-20">
+        <div class="flex items-center justify-center gap-3 mb-4"><div class="section-line"></div></div>
+        <span class="text-xs font-semibold text-sky-400 uppercase tracking-[0.2em] block">My Work</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 tracking-tight">Recent <span class="gradient-text">Projects</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Project 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=Tell%20me%2520more%20about%20Fashion%20Store%20Pro', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
+              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&h=450&q=80" alt="Ecommerce" class="project-img w-full h-full object-cover transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-5">
+                <div>
+                  <span class="text-[9px] text-sky-300 font-bold bg-sky-500/10 px-3 py-1 rounded-full uppercase tracking-wider">E-Commerce</span>
+                  <h4 class="text-white font-extrabold mt-3 text-base sm:text-lg">Fashion Store Pro</h4>
+                  <p class="text-slate-350 text-xs mt-1">Structured storefront with checkout gateway logic.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between mt-auto bg-slate-900/40 border-t border-slate-800">
+              <div class="flex gap-2"><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">Node.js</span><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">MongoDB</span></div>
+              <span class="iconify text-sky-400" data-icon="lucide:arrow-up-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=Tell%20me%20more%20about%20Flavors%20Cafe', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&h=450&q=80" alt="Restaurant" class="project-img w-full h-full object-cover transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-5">
+                <div>
+                  <span class="text-[9px] text-sky-300 font-bold bg-sky-500/10 px-3 py-1 rounded-full uppercase tracking-wider">Business Website</span>
+                  <h4 class="text-white font-extrabold mt-3 text-base sm:text-lg">Flavors Cafe & Grill</h4>
+                  <p class="text-slate-350 text-xs mt-1">Interactive items menus, location markers, and inquiries.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between mt-auto bg-slate-900/40 border-t border-slate-800">
+              <div class="flex gap-2"><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">HTML/CSS</span><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">Tailwind</span></div>
+              <span class="iconify text-sky-400" data-icon="lucide:arrow-up-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden cursor-pointer group tilt-card" onclick="window.open('https://wa.me/918308728180?text=Tell%20me%20more%20about%20Rofaria', '_blank')">
+          <div class="tilt-inner flex flex-col justify-between h-full">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
+              <img src="https://z-cdn-media.chatglm.cn/files/4832ac67-ed7a-46c5-9755-40c77fc027a9.png?auth_key=1878577566-0bf1ce60b13f427c85b1b191741041c1-0-e3b006c83dc1319726031a2ef1374c18" alt="Rofaria" class="project-img w-full h-full object-cover object-top transition-transform duration-700" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex items-end p-5">
+                <div>
+                  <span class="text-[9px] text-sky-300 font-bold bg-sky-500/10 px-3 py-1 rounded-full uppercase tracking-wider">Real Estate</span>
+                  <h4 class="text-white font-extrabold mt-3 text-base sm:text-lg">Rofaria Property Directory</h4>
+                  <p class="text-slate-350 text-xs mt-1">Interactive searches and agent showcase lists.</p>
+                </div>
+              </div>
+            </div>
+            <div class="p-5 flex items-center justify-between mt-auto bg-slate-900/40 border-t border-slate-800">
+              <div class="flex gap-2"><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">Tailwind</span><span class="text-[10px] text-slate-400 bg-slate-800 px-2 rounded-md font-medium">PHP</span></div>
+              <span class="iconify text-sky-400" data-icon="lucide:arrow-up-right"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="fancy-hr mx-auto max-w-5xl" />
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="relative py-28 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10 animate-fade">
+      <div class="text-center mb-20">
+        <div class="flex items-center justify-center gap-3 mb-4"><div class="section-line"></div></div>
+        <span class="text-xs font-semibold text-sky-400 uppercase tracking-[0.2em] block">Get In Touch</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 tracking-tight">Let's Build Something <span class="gradient-text">Amazing</span></h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+        <div class="flex flex-col gap-4">
+          <a href="https://wa.me/918308728180?text=Hi%20Kuldeep%2C%20I%20need%20a%20website." target="_blank" class="glass-card rounded-2xl p-6 flex items-center gap-5 group hover:border-emerald-450/30">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center shrink-0 border border-emerald-500/10"><span class="iconify text-emerald-400 text-2xl" data-icon="lucide:message-square"></span></div>
+            <div>
+              <div class="text-white font-bold text-sm sm:text-base">WhatsApp (Fast Response)</div>
+              <div class="text-sky-400 font-semibold text-sm sm:text-base">+91 83087 28180</div>
+            </div>
+          </a>
+          <a href="mailto:kukadkarkuldeep566@gmail.com" class="glass-card rounded-2xl p-6 flex items-center gap-5 group hover:border-sky-450/30">
+            <div class="w-14 h-14 rounded-2xl bg-sky-500/10 flex items-center justify-center shrink-0 border border-sky-500/10"><span class="iconify text-sky-400 text-2xl" data-icon="lucide:mail"></span></div>
+            <div>
+              <div class="text-white font-bold text-sm sm:text-base">Direct Email</div>
+              <div class="text-sky-400 font-semibold text-xs sm:text-sm">kukadkarkuldeep566@gmail.com</div>
+            </div>
+          </a>
+        </div>
+
+        <form id="contactForm" class="glass-card rounded-2xl p-8 border border-slate-800 select-none">
+          <h3 class="text-lg font-bold text-white mb-6">Send an Inquiry</h3>
+          <div class="space-y-4">
+            <div><label class="text-[10px] text-slate-400 mb-2 block font-semibold uppercase tracking-wider">Name</label><input type="text" id="formName" required placeholder="e.g. Rahul Kumar" class="w-full bg-slate-950/40 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-sky-400" /></div>
+            <div><label class="text-[10px] text-slate-400 mb-2 block font-semibold uppercase tracking-wider">WhatsApp Number</label><input type="tel" id="formPhone" required placeholder="e.g. 9876543210" class="w-full bg-slate-950/40 border border-slate-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-sky-400" /></div>
+            <button type="submit" class="w-full flex items-center justify-center gap-2 bg-sky-400 hover:bg-sky-500 text-slate-950 font-bold py-4 rounded-full mt-6 transition-all duration-300">Send on WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solid Footer -->
+  <footer class="border-t border-slate-900 pt-10 pb-10 px-6 bg-slate-950/20 text-center relative z-20">
+    <p class="text-slate-500 text-xs">© 2026 Kuldeep Kukadkar. All rights reserved.</p>
+  </footer>
+
+  <!-- Toast Redirect System -->
+  <div id="toast" class="toast fixed bottom-24 right-6 z-50 glass rounded-2xl px-6 py-4 flex items-center gap-3 border border-emerald-400/20 shadow-2xl">
+    <div class="text-white text-sm font-bold">Redirecting to WhatsApp...</div>
+  </div>
+
+  <!-- Smooth back to top scroll -->
+  <button id="backToTop" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:bg-sky-400/20"><span class="iconify text-sky-400 text-lg" data-icon="lucide:chevron-up"></span></button>
+
+  <!-- Floating Active WhatsApp button -->
+  <a href="https://wa.me/918308728180" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 rounded-full flex items-center justify-center shadow-2xl z-[1000]"><span class="iconify text-white text-2xl" data-icon="lucide:message-square"></span></a>
+
+  <script>
+    // ===== ANTI GRAVY CANVAS ENGINE =====
+    const canvas = document.getElementById('antiGravCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    function rCanvas() { if(canvas){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; } }
+    window.addEventListener('resize', rCanvas); rCanvas();
+
+    document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    class P {
+      constructor(isInit = false) { this.res(isInit); }
+      res(isInit = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = isInit ? Math.random() * canvas.height : canvas.height + Math.random() * 200;
+        this.baseX = this.x;
+        this.size = Math.random() * 2.5 + 0.5;
+        this.speedY = Math.random() * 0.7 + 0.15;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = Math.random() * 0.015 + 0.005;
+        this.wobbleAmp = Math.random() * 30 + 10;
+        this.opacity = Math.random() * 0.5 + 0.05;
+        const cColors = ['56,189,248','129,140,248','192,132,252','255,255,255'];
+        this.color = cColors[Math.floor(Math.random() * cColors.length)];
+      }
+      upd() {
+        this.y -= this.speedY;
+        this.wobble += this.wobbleSpeed;
+        this.x = this.baseX + Math.sin(this.wobble) * this.wobbleAmp;
+        
+        const dx = this.x - mouse.x;
+        const dy = this.y - mouse.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 150) {
+          const f = (150 - dist) / 150;
+          this.x += dx * f * 0.02;
+          this.y += dy * f * 0.02;
+        }
+        if (this.y < -30) this.res();
+      }
+      dr() {
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${this.opacity})`; ctx.fill();
+      }
+    }
+
+    const count = Math.min(90, Math.floor(window.innerWidth / 15));
+    for(let i=0; i<count; i++) particles.push(new P(true));
+
+    function step() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => { p.upd(); p.dr(); });
+      
+      // Constellation loops
+      for(let i=0; i<particles.length; i++) {
+        for(let j=i+1; j<particles.length; j++) {
+          const dist = Math.sqrt(Math.pow(particles[i].x-particles[j].x,2) + Math.pow(particles[i].y-particles[j].y,2));
+          if (dist < 120) {
+            ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(56,189,248,${(1-dist/120)*0.12})`; ctx.lineWidth = 0.5; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+
+    // ===== RIPPLES =====
+    document.addEventListener('click', e => {
+      const r = document.createElement('div'); r.className='gravity-ripple';
+      r.style.left = (e.clientX - 150)+'px'; r.style.top = (e.clientY-150)+'px';
+      document.body.appendChild(r); setTimeout(() => r.remove(), 1000);
+    });
+
+    // ===== 3D TILT ACTIONS =====
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const rx = ((y - rect.height/2) / (rect.height/2)) * -8;
+        const ry = ((x - rect.width/2) / (rect.width/2)) * 8;
+        card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0deg)'; });
+    });
+
+    // ===== MOBILE NAV DRAWER =====
+    const mbBtn = document.getElementById('menuBtn'), mbMenu = document.getElementById('mobileMenu');
+    let mOpen = false;
+    mbBtn.addEventListener('click', () => {
+      mOpen = !mOpen; mbMenu.classList.toggle('hidden');
+      mbBtn.innerHTML = mOpen ? '<span class="iconify text-2xl" data-icon="lucide:x"></span>' : '<span class="iconify text-2xl" data-icon="lucide:menu"></span>';
+    });
+
+    // ===== SCROLL METRIC ACTIVES =====
+    const bToTop = document.getElementById('backToTop'), sProg = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      sProg.style.width = (h > 0 ? (window.scrollY / h)*100 : 0)+'%';
+      bToTop.classList.toggle('visible', window.scrollY > 600);
+    });
+    bToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ===== OBSERVING REVEALS =====
+    const obs = new IntersectionObserver(ents => { entitlements = ents.forEach(en => { if(en.isIntersecting) en.target.classList.add('active'); }); }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => obs.observe(el));
+
+    // ===== FORM REDIRECTIONS =====
+    const cf = document.getElementById('contactForm'), toast = document.getElementById('toast');
+    cf.addEventListener('submit', e => {
+      e.preventDefault();
+      const n = document.getElementById('formName').value.trim(), p = document.getElementById('formPhone').value.trim();
+      if(!n || !p) return;
+      
+      toast.classList.add('show');
+      setTimeout(() => {
+        const text = `Hi Kuldeep, I am ${n}. Contact number: ${p}. I visited your portfolio and want to talk details.`;
+        window.open('https://wa.me/918308728180?text='+encodeURIComponent(text), '_blank');
+        toast.classList.remove('show');
+      }, 1200);
+      cf.reset();
+    });
+  </script>
+</body>
+</html>
